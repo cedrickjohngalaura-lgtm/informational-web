@@ -1,0 +1,109 @@
+/* Phishing Awareness Website - shared external stylesheet (black & cyan theme) */
+@font-face{
+  font-family:"Pixelify Sans";
+  src:url("PixelifySans-VariableFont_wght.ttf") format("truetype");
+  font-weight:400 700;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  --black:#000000; --bg:#0a0a0a; --surface:#151515; --surface-2:#1e1e1e;
+  --text:#e6f4f7; --muted:#8fb0b8; --line:#164450;
+  --accent:#22d3ee; --accent-bright:#67e8f9; --accent-deep:#0e7490;
+  --safe:#4ade80; --danger:#f0555b;
+  --display:"Pixelify Sans","Courier New",monospace;
+  --sans:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--text);background:var(--bg);line-height:1.65;font-size:1.05rem}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:0;line-height:1.2;margin:0 0 .6em;color:var(--accent-bright)}
+h1{font-size:clamp(2.2rem,5.5vw,3.6rem)}
+h2{font-size:1.9rem;margin-top:1.6em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+h3{font-size:1.35rem;color:var(--accent)}
+p{max-width:70ch;margin:0 0 1em}
+a{color:var(--accent-bright)}
+a:hover{color:#fff}
+strong{color:#fff}
+:focus-visible{outline:3px solid var(--accent-bright);outline-offset:3px}
+
+/* Header & navigation */
+.site-header{background:var(--black);border-bottom:2px solid var(--accent);position:sticky;top:0;z-index:10}
+.nav{max-width:1100px;margin:auto;padding:.8rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between}
+.brand{font-family:var(--display);font-size:1.3rem;letter-spacing:0;color:var(--accent-bright);text-decoration:none}
+.nav ul{list-style:none;display:flex;gap:1.25rem;margin:0;padding:0;flex-wrap:wrap}
+.nav a{font-family:var(--display);font-size:1.05rem;letter-spacing:0;color:var(--text);text-decoration:none;padding:.25rem 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--accent-bright);border-bottom-color:var(--accent)}
+.brand:hover{color:#fff}
+
+/* Layout */
+.wrap{max-width:1100px;margin:auto;padding:0 1.25rem}
+.hero{background:var(--black);color:var(--text);padding:4rem 0 4.5rem;border-bottom:1px solid var(--accent-deep)}
+.hero h1{color:var(--accent-bright)}
+.hero p{color:var(--text);font-size:1.2rem}
+.hero .lead-hook{font-family:var(--display);font-size:1.35rem;letter-spacing:0;color:var(--accent)}
+section{padding:2.5rem 0}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);padding:1.25rem 1.4rem;border-radius:4px}
+.card.safe{border-left-color:var(--safe)}
+.card.danger{border-left-color:var(--danger)}
+.card h3{margin-bottom:.4em}
+ul.clean{padding-left:1.2rem}
+ul.clean li{margin-bottom:.4em}
+ol li{margin-bottom:.5em}
+
+/* Buttons */
+.btn{display:inline-block;background:var(--accent);color:#000;font-weight:700;text-decoration:none;padding:.85rem 1.5rem;border-radius:4px;border:2px solid var(--accent);cursor:pointer;font-size:1.1rem;letter-spacing:0;font-family:var(--display)}
+.btn:hover{background:var(--accent-bright);border-color:var(--accent-bright);color:#000}
+.btn.outline{background:transparent;color:var(--accent-bright);border-color:var(--accent)}
+.btn.outline:hover{background:rgba(34,211,238,.15);color:#fff}
+
+/* Fake phishing message (demonstration) */
+.mock-email{background:var(--surface);border:1px solid var(--accent-deep);border-radius:6px;max-width:640px;overflow:hidden}
+.mock-email .bar{background:var(--surface-2);padding:.7rem 1rem;font-size:.92rem;border-bottom:1px solid var(--accent-deep)}
+.mock-email .body{padding:1rem 1.2rem}
+.mock-email .flag{background:rgba(34,211,238,.18);border-bottom:2px dashed var(--danger);cursor:help}
+.callout{background:var(--surface);border:1px solid var(--safe);padding:1rem 1.25rem;border-radius:4px;margin:1.5rem 0}
+.callout.warn{border-color:var(--accent)}
+
+/* Tables */
+.table-scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:.7rem .9rem;text-align:left;vertical-align:top}
+th{background:var(--accent);color:#000;font-family:var(--display);font-weight:500;font-size:1.05rem;letter-spacing:0}
+tbody tr:nth-child(even){background:var(--surface-2)}
+caption{text-align:left;font-family:var(--display);font-size:1.25rem;letter-spacing:0;padding-bottom:.5rem;color:var(--accent)}
+
+/* Click-bait demo box on the home page */
+.bait{background:var(--surface);border:2px dashed var(--accent);padding:1.25rem 1.5rem;border-radius:6px}
+.small{font-size:.9rem;color:var(--muted)}
+
+footer{background:var(--black);border-top:2px solid var(--accent);color:var(--muted);padding:2rem 0;margin-top:2rem;font-size:.95rem}
+footer a{color:var(--accent-bright)}
+
+/* Warning (simulated phishing result) page - keeps its original red/white look */
+body.warning-page{
+  --ink:#14213d; --alert:#c1121f; --muted:#4a5672; --signal:#f2a900;
+  --display:Georgia,"Times New Roman",serif; --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--alert);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.warning-box{background:#fff;color:var(--ink);max-width:640px;width:100%;border-radius:8px;padding:2.2rem;border-top:12px solid var(--alert);text-align:center}
+.warning-box h1{color:var(--alert);font-size:clamp(1.8rem,5vw,2.6rem);font-weight:700;letter-spacing:normal;line-height:1.2}
+.warning-box p{margin-left:auto;margin-right:auto}
+.warning-box strong{color:var(--ink)}
+.warning-box a{color:var(--ink)}
+.warning-box ul{text-align:left;max-width:480px;margin:1rem auto 1.5rem}
+.warning-box .btn{background:var(--ink);color:#fff;border-color:var(--ink);font-size:1.1rem;font-family:var(--sans);letter-spacing:normal}
+.warning-box .btn:hover{background:#25365f;border-color:#25365f;color:#fff}
+.warning-box .small{color:var(--muted)}
+body.warning-page :focus-visible{outline-color:var(--signal)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Team profiles (About Us page) */
+.profiles{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.profile{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:4px;padding:1.5rem 1.25rem;text-align:center}
+.avatar{width:110px;height:110px;border-radius:50%;margin:0 auto 1rem;background:var(--black);border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:2.4rem;color:var(--accent-bright);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.profile h3{margin-bottom:.2em}
+.profile .role{font-family:var(--display);font-size:1.15rem;letter-spacing:0;color:var(--accent-bright);margin:0 auto .7em}
+.profile .bio{font-size:.95rem;color:var(--muted);margin:0 auto .8em}
+.profile-links{margin:0 auto}
