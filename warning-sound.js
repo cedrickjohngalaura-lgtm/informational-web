@@ -1,5 +1,5 @@
 (function () {
-  var SOUND_FILE = "sounds/faahhh.mp3";
+  var SOUND_FILE = "faahhh.mp3";
   var done = false, hint = null;
   var EVENTS = ["pointerdown", "keydown", "touchstart"];
 
