@@ -65,3 +65,37 @@
 
   tryPlay();
 })();
+
+/* SECURITY POPUP */
+
+(function () {
+
+    var popup = document.getElementById("securityPopup");
+    var close = document.getElementById("closePopup");
+    var later = document.getElementById("laterPopup");
+
+    if (!popup) return;
+
+    // Show popup after 3 seconds
+    setTimeout(function () {
+        popup.classList.add("show");
+    }, 3000);
+
+    // Close popup using X button
+    close.addEventListener("click", function () {
+        popup.classList.remove("show");
+    });
+
+    // Close popup using Maybe Later
+    later.addEventListener("click", function () {
+        popup.classList.remove("show");
+    });
+
+    // Close popup when clicking outside
+    popup.addEventListener("click", function (e) {
+        if (e.target === popup) {
+            popup.classList.remove("show");
+        }
+    });
+
+})();
