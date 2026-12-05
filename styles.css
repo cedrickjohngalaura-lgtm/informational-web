@@ -127,6 +127,59 @@ body.warning-page :focus-visible{outline-color:var(--signal)}
 h1.aboutus, h1.howt, h1.saft{display:inline-block;transition:transform .3s ease, color .3s ease}
 h1.aboutus:hover, h1.howt:hover, h1.saft:hover{color:red;transform:translateY(-4px) scale(1.03)}
 
+.security-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(6px);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.security-overlay.show {
+    display: flex;
+    animation: fadeIn 0.4s ease;
+}
+
+.security-modal {
+    position: relative;
+    background: #0b1522;
+    border: 1px solid #22d3ee;
+    border-radius: 15px;
+    max-width: 430px;
+    width: 100%;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(34, 211, 238, 0.25);
+    animation: popupAppear 0.4s ease;
+}
+
+.security-icon {
+    font-size: 45px;
+    color: #22d3ee;
+    margin-bottom: 12px;
+}
+
+.security-label {
+    color: #22d3ee;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.security-modal h2 {
+    color: white;
+    margin: 15px 0;
+}
+
+.security-modal p {
+    color: #b8c7d9;
+    line-height: 1.7;
+}
+
 .popup-close {
     position: absolute;
     top: 12px;
@@ -135,7 +188,8 @@ h1.aboutus:hover, h1.howt:hover, h1.saft:hover{color:red;transform:translateY(-4
     border: none;
     color: white;
     font-size: 28px;
-    cursor: pointer;}
+    cursor: pointer;
+}
 
 .popup-button {
     display: block;
@@ -184,6 +238,3 @@ h1.aboutus:hover, h1.howt:hover, h1.saft:hover{color:red;transform:translateY(-4
         transform: scale(1);
     }
 }
-
-
-
